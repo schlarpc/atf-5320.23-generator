@@ -478,6 +478,8 @@ async function generatePDF(): Promise<void> {
       ["topmostSubform[0].Page1[0].w[0]", [1, 0, 1, 0]],
       // DOB field: expand height by 4 points total to prevent text clipping across PDF viewers
       ["topmostSubform[0].Page1[0].#field[24]", [0, -2, 0, 2]],
+      // Q5 CLEO mailing address: expand height to prevent second line clipping on iOS renderers
+      ["topmostSubform[0].Page1[0].TextField5[0]", [0, -4, 0, 4]],
     ];
 
     for (const [widgetName, rectDeltas] of alignmentChanges) {

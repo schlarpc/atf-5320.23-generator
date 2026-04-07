@@ -246,18 +246,21 @@ function mapFormDataToPdfFields(formData: NFAFormData): Map<string, string | typ
   }
 
   // Question 5 - Law Enforcement
-  const leoInfo = [
-    normalizeString(formData.q5_agencyName) || "",
-    formData.q5_officialName
-      ? `${normalizeString(formData.q5_officialName)}${formData.q5_officialTitle ? ", " + normalizeString(formData.q5_officialTitle) : ""}`
-      : "",
-    normalizeString(formData.q5_address) || "",
-  ].filter((x) => x);
-
-  if (leoInfo.length > 0) {
-    fieldsToFill.set("topmostSubform[0].Page1[0].TextField3[0]", leoInfo[0] || "");
-    if (leoInfo[1]) fieldsToFill.set("topmostSubform[0].Page1[0].TextField4[0]", leoInfo[1]);
-    if (leoInfo[2]) fieldsToFill.set("topmostSubform[0].Page1[0].TextField5[0]", leoInfo[2]);
+  if (formData.q5_agencyName) {
+    fieldsToFill.set(
+      "topmostSubform[0].Page1[0].TextField3[0]",
+      normalizeString(formData.q5_agencyName)!
+    );
+  }
+  if (formData.q5_officialName) {
+    const officialInfo = `${normalizeString(formData.q5_officialName)}${formData.q5_officialTitle ? ", " + normalizeString(formData.q5_officialTitle) : ""}`;
+    fieldsToFill.set("topmostSubform[0].Page1[0].TextField4[0]", officialInfo);
+  }
+  if (formData.q5_address) {
+    fieldsToFill.set(
+      "topmostSubform[0].Page1[0].TextField5[0]",
+      normalizeString(formData.q5_address)!
+    );
   }
 
   // Question 6 - Prohibitors

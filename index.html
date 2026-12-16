@@ -27,9 +27,9 @@
       Open Source
     </a>
     <p class="bookmark-note">
-      <strong>Save Your Progress:</strong> Your form data is saved directly in the page URL. You can
-      bookmark this page at any time to save a partially completed form, or to create a template
-      with your default information for future use.
+      <strong>Save Single-Form Progress:</strong> Your single-form data is saved directly in the
+      page URL. You can bookmark this page at any time to save a partially completed form, or to
+      create a template with your default information for future use.
     </p>
 
     <div class="form-actions">
@@ -61,6 +61,96 @@
       possessing firearms. Person subject to this exception should mark “no” in the applicable box.
     </template>
 
+    <section aria-labelledby="batch-title" style="margin-bottom: 2rem">
+      <h2 id="batch-title">Spreadsheet batch</h2>
+      <p>
+        Local processing. Imported data is kept in memory and excluded from URL autosave. PDFs are
+        for review; submission remains manual. Batch signatures are kept only in memory.
+      </p>
+      <button type="button" id="batch-template" class="form-button secondary">
+        Download blank XLSX template
+      </button>
+      <p>
+        <label for="batch-file">Import completed template (up to 250 requests)</label>
+        <input type="file" id="batch-file" accept=".xlsx" />
+      </p>
+      <fieldset id="batch-signing-controls">
+        <legend>Optional batch signature</legend>
+        <label><input type="checkbox" id="batch-sign" /> Add my signature to this batch</label>
+        <div id="batch-signing-panel" hidden>
+          <p id="batch-person">Import a valid workbook containing one responsible person.</p>
+          <p>
+            Draw your own signature once. It will be applied to both copies for every item in this
+            batch. It stays in memory until you clear or reload.
+          </p>
+          <div class="signature-wrapper">
+            <div class="signature-pad-container">
+              <canvas
+                id="batch-signature-render"
+                width="600"
+                height="200"
+                class="signature-render-canvas"
+                aria-hidden="true"
+              ></canvas>
+              <canvas
+                id="batch-signature"
+                width="600"
+                height="200"
+                class="signature-canvas"
+                aria-label="Draw your batch signature"
+              ></canvas>
+            </div>
+            <div class="signature-controls">
+              <button type="button" id="batch-signature-undo" class="signature-button">
+                Undo stroke
+              </button>
+              <button type="button" id="batch-signature-clear" class="signature-button">
+                Clear signature
+              </button>
+            </div>
+          </div>
+          <p>
+            <label for="batch-signature-date">Certification date for all copies</label>
+            <input type="date" id="batch-signature-date" />
+          </p>
+          <button type="button" id="batch-preview" class="form-button secondary" disabled>
+            Preview signature and date
+          </button>
+          <div id="batch-signature-preview" hidden>
+            <p id="batch-preview-details"></p>
+            <figure>
+              <figcaption>ATF copy</figcaption>
+              <canvas id="batch-preview-atf" aria-label="ATF signature placement preview"></canvas>
+            </figure>
+            <figure>
+              <figcaption>CLEO copy</figcaption>
+              <canvas
+                id="batch-preview-cleo"
+                aria-label="CLEO signature placement preview"
+              ></canvas>
+            </figure>
+          </div>
+          <p>
+            <label
+              ><input type="checkbox" id="batch-signature-confirm" disabled /> I reviewed both
+              previews and confirm this is my signature and the certification date I want on every
+              copy.</label
+            >
+          </p>
+        </div>
+      </fieldset>
+      <button type="button" id="batch-generate" class="form-button" disabled>
+        Generate PDF ZIP
+      </button>
+      <button type="button" id="batch-clear" class="form-button secondary">Clear batch</button>
+      <pre
+        id="batch-status"
+        role="status"
+        style="white-space: pre-wrap; max-height: 20rem; overflow: auto"
+      >
+Download the template to begin.</pre
+      >
+    </section>
     <form id="nfa-form" novalidate>
       <!-- Question 1 -->
       <fieldset class="question-group">

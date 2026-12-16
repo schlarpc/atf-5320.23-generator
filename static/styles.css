@@ -514,3 +514,30 @@ textarea:disabled {
     flex-direction: row;
   }
 }
+
+.form-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#batch-signing-controls {
+  margin: 1rem 0;
+  padding: 1rem;
+}
+#batch-signing-controls [hidden] {
+  display: none;
+}
+#batch-signing-controls input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+#batch-signature-preview figure {
+  margin: 1rem 0;
+}
+#batch-signature-preview canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bbb;
+}
+#batch-signature {
+  touch-action: none;
+}

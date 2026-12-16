@@ -31,8 +31,8 @@ npm run dev   # starts development server on port 8080
 ### With Node.js/npm
 
 ```bash
-# Install dependencies
-npm install
+# Install dependencies (override the repository lockfile-only default)
+npm ci --package-lock-only=false
 
 # Development server
 npm run dev
@@ -71,3 +71,15 @@ The project uses:
 ## License
 
 This project is licensed under the AGPL-3.0-or-later license. See the LICENSE file for details.
+
+## Spreadsheet batch preparation
+
+Download a blank XLSX template from the optional **Spreadsheet batch** section,
+enter reusable applicant/person/item records and linked form requests, then import
+it to validate and generate PDFs in a ZIP. Optionally draw a signature once,
+preview both copies, confirm the certification date, and generate separate signed
+ATF and CLEO PDFs for every request. Batch processing stays local
+and excludes imported data from URL autosave. ATF submission remains manual.
+See [batch instructions and architecture](docs/BATCH.md) and the
+[field map](docs/FIELD-MAP.md). Use fictional data for contributions; keep private
+workbooks and generated output outside version control.

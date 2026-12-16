@@ -1,8 +1,37 @@
 .aider*
-/node_modules
-*.pdf
-/.direnv
-/.claude
-/dist
+/node_modules/
+/.direnv/
+/.claude/
+/dist/
 /result
-!/static/*.pdf
+/test-results/
+/playwright-report/
+/coverage/
+
+# Private inputs, completed forms, and administrative exports.
+/private/
+/outputs/
+*.pdf
+!/static/f_5320.23_national_firearms_act_nfa_responsible_person_questionnaire.pdf
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.csv
+*.tsv
+*.zip
+
+# Local credentials and environment overrides; retain the tracked Nix .envrc.
+.env
+.env.*
+!.env.example
+
+# Temporary files, build caches, and local review notes.
+.DS_Store
+*.log
+*.tsbuildinfo
+*.tmp
+*.swp
+*.swo
+*~
+/docs/PR-DRAFT.md
